@@ -1,0 +1,107 @@
+// $p - padding - 0 0 0 0
+@mixin defaultBackgroundColorWithShadow($p: 32px 32px 32px 32px) {
+    border-radius: 40px;
+    background-color: #ffffff;
+    padding: $p;
+}
+
+// $mw - max-width - number
+@mixin containerView($mw: 1800px) {
+    max-width: calc($mw + 32px);
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+// $mw - max-width - number, // $p - padding - four numbers
+@mixin bannerView($mw: 360px, $p: 60px 60px 60px 60px) {
+    @include defaultBackgroundColorWithShadow();
+    width: 100%;
+    max-height: $mw;
+    height: 100%;
+    padding: $p;
+}
+
+@mixin typography-display-lg {
+    font-size: 44px;
+    line-height: 54px;
+    font-weight: 600;
+}
+
+@mixin typography-display-md {
+    font-size: 36px;
+    line-height: 44px;
+    font-weight: 600;
+}
+
+@mixin typography-display-sm {
+    font-size: 24px;
+    line-height: 28px;
+    font-weight: 600;
+}
+
+@mixin typography-headline-lg {
+    font-size: 44px;
+    line-height: 44px;
+    font-weight: 600;
+}
+
+@mixin typography-headline-md {
+    font-size: 32px;
+    line-height: 32px;
+    font-weight: 600;
+}
+
+@mixin typography-headline-sm {
+    font-size: 24px;
+    line-height: 24px;
+    font-weight: 600;
+}
+
+@mixin typography-body-lg {
+    font-size: 32px;
+    line-height: 36px;
+    font-weight: 500;
+}
+
+@mixin typography-body-md {
+    font-size: 28px;
+    line-height: 32px;
+    font-weight: 500;
+}
+
+@mixin typography-body-sm {
+    font-size: 24px;
+    line-height: 28px;
+    font-weight: 500;
+}
+
+@mixin typography-accent-body-lg {
+    font-size: 32px;
+    line-height: 36px;
+    font-weight: 600;
+}
+
+@mixin typography-accent-body-md {
+    font-size: 28px;
+    line-height: 32px;
+    font-weight: 600;
+}
+
+@mixin typography-accent-body-sm {
+    font-size: 24px;
+    line-height: 28px;
+    font-weight: 600;
+}
+
+@mixin typography-caption {
+    font-size: 20px;
+    line-height: 24px;
+    font-weight: 500;
+}
+
+@mixin typography-accent-caption {
+    font-size: 20px;
+    line-height: 24px;
+    font-weight: 600;
+}

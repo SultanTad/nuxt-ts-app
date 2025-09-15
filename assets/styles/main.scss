@@ -1,0 +1,263 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import '@vuepic/vue-datepicker/dist/main.css' layer(vue-datepicker);
+@import 'quasar/dist/quasar.css' layer(quasar);
+@import 'reset.css' layer(reset);
+
+@layer vue-datepicker, quasar, reset;
+
+body {
+    background-color: $bg-primary;
+    width: 100%;
+    height: 100%;
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    color: $text-primary;
+}
+
+.container {
+    @include containerView(1800px);
+
+    &--medium {
+        @include containerView(1600px);
+    }
+}
+
+.button {
+    display: flex;
+    padding: 16px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    align-self: stretch;
+    text-align: center;
+    font-family: inherit;
+    font-size: $text-size;
+
+    border-radius: 12px;
+    transition:
+        color $transition-duration linear,
+        background $transition-duration linear,
+        background-color $transition-duration linear,
+        opacity $transition-duration linear;
+
+    &--gradient {
+        background: var(
+            --Linear,
+            linear-gradient(90deg, #50b3b1 0%, #3681b9 100%)
+        );
+        color: $white;
+        font-weight: 500;
+        line-height: 150%;
+    }
+
+    &--white {
+        color: $text-dark;
+        background: $white;
+    }
+
+    &--gray {
+        color: $text-dark;
+        background: $text-gray;
+    }
+
+    &--red {
+        color: $white;
+        background: $text-red;
+    }
+
+    &:disabled {
+        background: rgba(219, 222, 227, 1);
+        pointer-events: none;
+        cursor: not-allowed;
+    }
+
+    &:hover {
+        opacity: 0.8;
+    }
+}
+
+.form {
+    .button {
+        width: fit-content;
+
+        &--action {
+            width: 100%;
+            margin: 0;
+        }
+
+        &--link {
+            padding: 0;
+            color: $text-link;
+        }
+
+        &--cross {
+            position: absolute;
+            top: 64px;
+            right: 32px;
+            border-radius: 50%;
+            @media (min-width: 1550px) {
+                right: 64px;
+            }
+        }
+    }
+}
+
+.link {
+    display: flex;
+    align-items: center;
+    color: $text-dark-gray;
+
+    font-size: $text-size;
+    font-weight: 600;
+    line-height: 133%;
+
+    &--disabled {
+        opacity: 0.3;
+        pointer-events: none;
+        cursor: not-allowed;
+    }
+}
+
+.icon {
+    transition: all $transition-duration linear;
+
+    &--active {
+        path {
+            fill: $text-dark;
+        }
+    }
+}
+
+.banner {
+    @include bannerView();
+
+    &__header {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+
+        h2 {
+            font-size: 28px;
+            font-weight: 600;
+            line-height: 114%;
+        }
+
+        p {
+            color: $text-dark-gray;
+            font-size: 20px;
+            font-weight: 500;
+            line-height: 120%;
+        }
+
+        a {
+            color: $text-link;
+            font-size: 20px;
+            font-weight: 500;
+            line-height: 120%;
+        }
+    }
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    &__header {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    &__action {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    &__item {
+        &--group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+    }
+
+    &__title {
+        font-size: 28px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 114%;
+    }
+
+    &__description {
+        color: $text-gray;
+        font-size: 20px;
+        font-weight: 500;
+        line-height: 120%;
+    }
+
+    &__title {
+        font-size: 44px;
+        font-weight: 600;
+        line-height: 100%;
+    }
+
+    &__action {
+        .button {
+            &--link {
+                margin: 0 auto;
+            }
+        }
+    }
+
+    &__item {
+        .button {
+            &--link {
+                text-align: left;
+            }
+        }
+    }
+}
+
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    &__title {
+        color: $text-primary;
+        font-size: 32px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 112%;
+    }
+}
+
+.section {
+    &__title {
+        color: $text-dark;
+
+        font-size: 44px;
+        font-weight: 600;
+        line-height: 122.727%;
+    }
+}
+
+.v-enter-active,
+.v-leave-active {
+    transition: opacity 0.2s ease;
+}
+
+.v-enter-from,
+.v-leave-to {
+    opacity: 0;
+}

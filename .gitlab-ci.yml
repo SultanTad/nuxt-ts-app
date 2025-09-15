@@ -1,0 +1,20 @@
+image: node:22.9.0
+
+stages:
+    - install
+    - build
+
+cache:
+    key: ${CI_COMMIT_REF_SLUG}
+    paths:
+        - node_modules/
+
+install_dependencies:
+    stage: install
+    script:
+        - npm ci
+
+build_project:
+    stage: build
+    script:
+        - npm run build
